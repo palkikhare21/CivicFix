@@ -1,0 +1,31 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Inter:wght@500&display=swap');
+
+#links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 36px 6%;
+  background: #0b0b0b;
+  font-family: 'Inter', sans-serif;
+}
+
+#links a {
+  color: #d6d6d6;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* first link = brand name */
+#links a:first-child {
+  color: white;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+#links a:hover { color: #ff8a1f; }
+
+#links span { color: #666; }

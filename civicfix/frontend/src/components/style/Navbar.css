@@ -1,0 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Inter:wght@600&display=swap');
+
+.navbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 9%;
+  background: white;
+  font-family: 'Inter', sans-serif;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #0f2a1f;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.navbar .logo {
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  color: #075b3e;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar a:hover { color: #078153; }
+
+.navbar .report-btn {
+  background: #ff8a1f;
+  color: #1f1200;
+  padding: 11px 22px;
+  border-radius: 30px;
+}
+
+.navbar .report-btn:hover { background: #ffa14a; color: #1f1200; }
+
+@media (max-width: 700px) {
+  .navbar { justify-content: center; }
+  .nav-links { gap: 16px; }
+}

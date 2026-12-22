@@ -2,19 +2,15 @@ import './style/Navbar.css'
 
 const Navbar = () => {
   return (
-    <div>
-      <div>
-        <nav>
-            <a href="">CIVICFIX</a>
-            <div>
-                <a href="">Home</a>
-                <a href="">About</a>
-                <a href="">Contact</a>
-                <a href="">Report Issue</a>
-            </div>
-        </nav>
+    <nav className="navbar">
+      <a href="/" className="logo">CIVICFIX</a>
+      <div className="nav-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/contact">Contact</a>
+        <a href="/report" className="report-btn">Report Issue</a>
       </div>
-    </div>
+    </nav>
   )
 }
 

@@ -1,4 +1,12 @@
 import './style/Home.css'
+import heroImage from '../../assets/landingpage/hero.png'
+import roadImage from '../../assets/landingpage/road.png'
+import garbageImage from '../../assets/landingpage/garbage.png'
+import streetImage from '../../assets/landingpage/street.png'
+import drainageImage from '../../assets/landingpage/drainage.png'
+import communityImage from '../../assets/landingpage/civiv.png'
+import repairImage from '../../assets/landingpage/repair.png'
+import collectionImage from '../../assets/landingpage/collection.png'
 
 const Home = () => {
   return (
@@ -57,7 +65,7 @@ const Home = () => {
 
         <div className="hero-image">
           <img
-            src="/images/hero-city.jpg"
+            src={heroImage}
             alt="City maintenance and urban development"
           />
         </div>
@@ -89,7 +97,7 @@ const Home = () => {
 
           <div className="problem-card">
             <img
-              src="/images/pothole.jpg"
+              src={roadImage}
               alt="Damaged road with potholes"
             />
             <div className="problem-info">
@@ -100,7 +108,7 @@ const Home = () => {
 
           <div className="problem-card">
             <img
-              src="/images/garbage.jpg"
+              src={garbageImage}
               alt="Overflowing garbage bins"
             />
             <div className="problem-info">
@@ -111,7 +119,7 @@ const Home = () => {
 
           <div className="problem-card">
             <img
-              src="/images/streetlight.jpg"
+              src={streetImage}
               alt="Broken streetlight"
             />
             <div className="problem-info">
@@ -122,7 +130,7 @@ const Home = () => {
 
           <div className="problem-card">
             <img
-              src="/images/drainage.jpg"
+              src={drainageImage}
               alt="Waterlogging and drainage issue"
             />
             <div className="problem-info">
@@ -213,7 +221,7 @@ const Home = () => {
 
         <div className="why-image">
           <img
-            src="/images/community.jpg"
+            src={communityImage}
             alt="Community members working together"
           />
         </div>
@@ -277,7 +285,7 @@ const Home = () => {
           <div className="update-card">
 
             <img
-              src="/images/road-repair.jpg"
+              src={repairImage}
               alt="Road repair work"
             />
 
@@ -301,7 +309,7 @@ const Home = () => {
           <div className="update-card">
 
             <img
-              src="/images/garbage-collection.jpg"
+              src={collectionImage}
               alt="Municipal garbage collection"
             />
 
