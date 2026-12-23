@@ -30,7 +30,7 @@ const Login = () => {
 
             <div className="login-row">
               <label className="remember"><input type="checkbox" /> Remember me</label>
-              <a href="/forgot-password">Forgot Password?</a>
+              <Link to="/forgot-password">Forgot Password?</Link>
             </div>
 
             <button type="submit">Login</button>

@@ -1,4 +1,6 @@
-import './style/Register.css'
+import { Link } from 'react-router-dom'
+import './style/register.css'
+import loginImage from '../../assets/login.png'
 
 const Register = () => {
   return (
@@ -7,7 +9,7 @@ const Register = () => {
       <div className="register-left">
         <span className="register-logo">CivicFix</span>
         <div>
-          <img src="/city.svg" alt="City buildings, trees and a location pin" />
+          <img src={loginImage} alt="City buildings, trees and a location pin" />
           <h1>Be Part of the Change!</h1>
           <p>Your city deserves better. Join CivicFix and help make your neighbourhood cleaner, safer and smarter.</p>
         </div>
@@ -45,7 +47,7 @@ const Register = () => {
               <input id="confirm" type="password" placeholder="Re-enter your password" />
             </div>
             <button type="submit">Create Account</button>
-            <p className="login-link">Already have an account? <a href="/login">Login</a></p>
+            <p className="login-link">Already have an account? <Link to="/login">Login</Link></p>
           </form>
         </div>
       </div>
