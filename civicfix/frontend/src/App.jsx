@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import Login from "./pages/auth/Login";
 import Register from "./pages/auth/Register";
 import ReportIssue from "./pages/citizen/ReportIssue";
+import About from "./pages/public/About";
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
         <Route path="/report" element={<ReportIssue />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Register />} />
+        <Route path="/about" element={<About />} />
         <Route path="*" element={<Home />} />
       </Routes>
       <Footer />
