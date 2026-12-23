@@ -16,10 +16,12 @@ const ReportIssue = () => {
   const box = useRef(null)
   const map = useRef(null)
   const pin = useRef(null)
+  const posRef = useRef(form.pos)
 
   const update = (values) => { setForm((old) => ({ ...old, ...values })); setError('') }
 
   const place = (lat, lng, zoom) => {
+    posRef.current = [lat, lng]
     pin.current.setLatLng([lat, lng]).addTo(map.current)
     if (zoom) map.current.setView([lat, lng], zoom)
     update({ pos: [lat, lng] })
@@ -28,10 +30,11 @@ const ReportIssue = () => {
   // create the map on step 2
   useEffect(() => {
     if (step !== 1) return
-    map.current = L.map(box.current).setView(form.pos || hyderabad, form.pos ? 16 : 12)
+    const start = posRef.current
+    map.current = L.map(box.current).setView(start || hyderabad, start ? 16 : 12)
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '© OpenStreetMap contributors' }).addTo(map.current)
-    pin.current = L.marker(form.pos || hyderabad, { draggable: true, icon: L.divIcon({ html: '📍', className: 'pin', iconSize: [36, 36], iconAnchor: [18, 34] }) })
-    if (form.pos) pin.current.addTo(map.current)
+    pin.current = L.marker(start || hyderabad, { draggable: true, icon: L.divIcon({ html: '📍', className: 'pin', iconSize: [36, 36], iconAnchor: [18, 34] }) })
+    if (start) pin.current.addTo(map.current)
     map.current.on('click', (e) => place(e.latlng.lat, e.latlng.lng))
     pin.current.on('dragend', () => { const p = pin.current.getLatLng(); place(p.lat, p.lng) })
     return () => map.current.remove()
@@ -81,7 +84,7 @@ const ReportIssue = () => {
         <small>YOUR REPORT ID</small>
         <h2>CFX-2026-0001</h2>
         <p><small>Demo only: this report has not been sent to anyone yet.</small></p>
-        <button className="main" onClick={() => { setForm(empty); setStep(0); setDone(false) }}>Report another issue</button>
+        <button className="main" onClick={() => { posRef.current = null; setForm(empty); setStep(0); setDone(false) }}>Report another issue</button>
       </div>
     </div>
   )
