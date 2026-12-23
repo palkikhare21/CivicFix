@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Inter:wght@400;500;600&display=swap');
+
+body { margin: 0; display: block; }
+#root { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; }
+
+.register-page { display: grid; grid-template-columns: 1fr 1.1fr; min-height: 100vh; background: white; font-family: 'Inter', sans-serif; text-align: left; color: #0f2a1f; }
+.register-page * { box-sizing: border-box; }
+.register-page h1 { font-family: 'Bricolage Grotesque', sans-serif; color: #075b3e; line-height: 1.15; margin: 0 0 10px; font-size: 32px; }
+.register-page p { color: #5d6e65; line-height: 1.6; margin: 0 0 24px; }
+
+.register-left { background: #eaf4e8; padding: 32px 7%; display: flex; flex-direction: column; }
+.register-left > div { margin: auto 0; text-align: center; }
+.register-left img { width: 100%; max-width: 440px; margin-bottom: 24px; }
+.register-logo { font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; color: #075b3e; }
+
+.register-right { display: flex; align-items: center; justify-content: center; padding: 40px 6%; }
+.register-box { width: 100%; max-width: 540px; }
+
+.register-box form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 16px; }
+.register-box label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 7px; }
+.register-box input { width: 100%; padding: 13px 16px; border: 1px solid #cfdcd3; border-radius: 12px; background: #fbfdfb; color: #0f2a1f; font: 400 15px 'Inter', sans-serif; }
+.register-box input:focus { outline: 2px solid #17824a; background: white; }
+
+.register-box button, .register-box .login-link { grid-column: 1 / -1; }
+.register-box button { margin-top: 6px; padding: 15px; border: 0; border-radius: 30px; background: #17824a; color: white; font: 600 16px 'Inter', sans-serif; cursor: pointer; }
+.register-box button:hover { background: #075b3e; }
+.register-box .login-link { text-align: center; margin: 0; }
+.register-box a { color: #075b3e; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .register-page { grid-template-columns: 1fr; }
+  .register-right { order: -1; }
+}
+@media (max-width: 500px) {
+  .register-box form { grid-template-columns: 1fr; }
+}

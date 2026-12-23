@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Inter:wght@400;500;600&display=swap');
+
+body { margin: 0; display: block; }
+#root { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; }
+
+.login-page { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; background: white; font-family: 'Inter', sans-serif; text-align: left; }
+.login-page * { box-sizing: border-box; }
+.login-page h1, .login-page h2 { font-family: 'Bricolage Grotesque', sans-serif; line-height: 1.15; margin: 0 0 14px; }
+
+.login-left { background: #06402b; color: white; padding: 56px 8%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; border-radius: 0 48% 48% 0 / 0 18% 18% 0; }
+.login-left h1 { font-size: clamp(30px, 3.4vw, 46px); color: white; }
+.login-left span { color: #ffc928; font-weight: 600; }
+.login-left p { max-width: 430px; line-height: 1.7; color: #cfe5d8; }
+.login-left img { width: 100%; max-width: 400px; margin: 16px 0 24px; }
+.login-left h2 { font-size: 21px; color: white; }
+
+.login-right { display: flex; justify-content: center; align-items: center; padding: 48px 6%; }
+.login-box { width: 100%; max-width: 400px; color: #0f2a1f; }
+.login-logo { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; color: #078153; margin: 0 0 32px; }
+.login-box h1 { font-size: 36px; color: #0f2a1f; }
+.login-sub { color: #5d6e65; line-height: 1.6; margin: 0 0 28px; }
+
+.login-box form { display: flex; flex-direction: column; }
+.login-box label { font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.login-box input[type='email'], .login-box input[type='password'] { width: 100%; padding: 14px 18px; margin-bottom: 18px; border: 1px solid #d5e0d9; border-radius: 12px; font: inherit; background: white; color: #0f2a1f; }
+.login-box input:focus { outline: 2px solid #00a862; }
+
+.login-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 14px; margin-bottom: 24px; }
+.login-row .remember { font-weight: 500; margin: 0; }
+.login-box a { color: #078153; font-weight: 600; text-decoration: none; }
+
+.login-box button { padding: 15px; border: 0; border-radius: 30px; background: #00b865; color: #002414; font: 600 16px 'Inter', sans-serif; cursor: pointer; }
+.login-box button:hover { background: #19cc7a; }
+.signup { text-align: center; font-size: 14px; color: #5d6e65; }
+
+@media (max-width: 800px) {
+  .login-page { grid-template-columns: 1fr; }
+  .login-right { order: -1; }
+  .login-left { border-radius: 40px 40px 0 0; }
+}
