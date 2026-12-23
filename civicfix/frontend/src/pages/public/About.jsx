@@ -1,4 +1,5 @@
 import './style/About.css'
+import { Link } from 'react-router-dom'
 
 // free photos from Wikimedia Commons
 const photo = 'https://commons.wikimedia.org/wiki/Special:FilePath/'
@@ -72,7 +73,7 @@ const About = () => {
       <section className="cta">
         <h2>Your City Needs Your Voice.</h2>
         <p>Be part of a community that cares, reports and works towards a better tomorrow.</p>
-        <a href="/register" className="btn">Join CivicFix Today →</a>
+        <Link to="/signup" className="btn">Join CivicFix Today →</Link>
       </section>
 
       <p className="credit">Photos: <a href="https://commons.wikimedia.org">Wikimedia Commons</a> contributors (Creative Commons licences)</p>

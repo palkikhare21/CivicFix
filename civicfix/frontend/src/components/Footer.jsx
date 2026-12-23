@@ -1,17 +1,17 @@
-import React from 'react'
 import './style/Footer.css'
+import { Link } from 'react-router-dom'
 
 const Footer = () => {
   return (
     <div>
       {/*  ·  · Contact ·  · · Social links */}
       <div id='links'>
-        <a href="">CivicFix</a>
+        <Link to="/">CivicFix</Link>
         <span>·</span>
-        <a href="">About</a>
+        <Link to="/about">About</Link>
         <span>·</span>
 
-        <a href="">Contact</a>
+        <Link to="/contact">Contact</Link>
         <span>·</span>
 
         <a href="">Privacy Policy</a>

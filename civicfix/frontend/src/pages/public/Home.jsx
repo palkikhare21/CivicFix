@@ -1,4 +1,5 @@
 import './style/Home.css'
+import { Link } from 'react-router-dom'
 import heroImage from '../../assets/landingpage/hero.png'
 import roadImage from '../../assets/landingpage/road.png'
 import garbageImage from '../../assets/landingpage/garbage.png'
@@ -35,13 +36,16 @@ const Home = () => {
           </p>
 
           <div className="buttons">
-            <button className="primary-btn">
+            <Link to="/report" className="primary-btn">
               Report an Issue →
-            </button>
+            </Link>
 
-            <button className="secondary-btn">
+            <Link to="/about" className="secondary-btn">
               Explore CivicFix
-            </button>
+            </Link>
+            <Link to="/contact" className="secondary-btn">
+              Contact Us
+            </Link>
           </div>
 
           <div className="hero-stats">
@@ -252,9 +256,9 @@ const Home = () => {
             <li>✓ Community participation</li>
           </ul>
 
-          <button className="primary-btn">
+          <Link to="/about" className="primary-btn">
             Discover CivicFix →
-          </button>
+          </Link>
 
         </div>
 
@@ -394,9 +398,9 @@ const Home = () => {
           your city a better place to live.
         </p>
 
-        <button className="primary-btn">
+        <Link to="/report" className="primary-btn">
           Report an Issue →
-        </button>
+        </Link>
 
       </section>
 
