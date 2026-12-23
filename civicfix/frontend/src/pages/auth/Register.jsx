@@ -1,4 +1,4 @@
-import './style/Register.css'
+import './style/register.css'
 
 const Register = () => {
   return (
