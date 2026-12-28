@@ -30,12 +30,15 @@ const Login = () => {
       })
 
       // Save JWT tokens
-      localStorage.setItem('access', data.access)
+      // Save JWT tokens
+localStorage.setItem('access', data.access)
 localStorage.setItem('refresh', data.refresh)
 
+// Update Navbar login status
 window.dispatchEvent(new Event('authChanged'))
 
-navigate('/')
+// Open Citizen Dashboard
+navigate('/dashboard')
 
       // Login successful
       navigate('/')

@@ -7,6 +7,7 @@ import Register from "./pages/auth/Register";
 import ReportIssue from "./pages/citizen/ReportIssue";
 import About from "./pages/public/About";
 import Contact from "./pages/public/Contact";
+import CitizenDashboard from "./pages/citizen/CitizenDashboard";
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="*" element={<Home />} />
+        <Route path="/dashboard" element={<CitizenDashboard />} />
       </Routes>
       <Footer />
     </>
