@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router-dom";
+import { MotionConfig } from "motion/react";
 import Navbar from "./components/Navbar";
 import Home from "./pages/public/Home";
 import Footer from "./components/Footer";
@@ -11,7 +12,7 @@ import CitizenDashboard from "./pages/citizen/CitizenDashboard";
 
 function App() {
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -24,7 +25,7 @@ function App() {
         <Route path="/dashboard" element={<CitizenDashboard />} />
       </Routes>
       <Footer />
-    </>
+    </MotionConfig>
   );
 }
 

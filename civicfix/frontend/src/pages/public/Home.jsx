@@ -1,5 +1,8 @@
 import './style/Home.css'
 import { Link } from 'react-router-dom'
+import { motion } from 'motion/react'
+import IssueCard from '../../components/IssueCard'
+import StepCard from '../../components/StepCard'
 import heroImage from '../../assets/landingpage/hero.png'
 import roadImage from '../../assets/landingpage/road.png'
 import garbageImage from '../../assets/landingpage/garbage.png'
@@ -8,6 +11,113 @@ import drainageImage from '../../assets/landingpage/drainage.png'
 import communityImage from '../../assets/landingpage/civiv.png'
 import repairImage from '../../assets/landingpage/repair.png'
 import collectionImage from '../../assets/landingpage/collection.png'
+
+const MotionLink = motion.create(Link)
+
+const EASE_OUT = [0.22, 1, 0.36, 1]
+
+const revealProps = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, amount: 0.15 },
+  transition: { duration: 0.55, ease: EASE_OUT },
+}
+
+const buttonInteraction = {
+  whileHover: { y: -2, scale: 1.02 },
+  whileTap: { scale: 0.97 },
+  transition: { type: 'spring', stiffness: 400, damping: 24 },
+}
+
+const HERO_STATS = [
+  { value: '24/7', label: 'Reporting Access' },
+  { value: '3 Steps', label: 'Simple Process' },
+  { value: '1 Goal', label: 'Better Cities' },
+]
+
+const ISSUES = [
+  {
+    image: roadImage,
+    alt: 'Damaged road with potholes',
+    title: 'Road Damage',
+    description: 'Report potholes and unsafe roads.',
+  },
+  {
+    image: garbageImage,
+    alt: 'Overflowing garbage bins',
+    title: 'Garbage Issues',
+    description: 'Help keep your neighbourhood clean.',
+  },
+  {
+    image: streetImage,
+    alt: 'Broken streetlight',
+    title: 'Broken Streetlights',
+    description: 'Report dark and unsafe streets.',
+  },
+  {
+    image: drainageImage,
+    alt: 'Waterlogging and drainage issue',
+    title: 'Drainage Problems',
+    description: 'Report blocked drains and waterlogging.',
+  },
+]
+
+const STEPS = [
+  {
+    icon: '📸',
+    number: '01',
+    title: 'Report an Issue',
+    description:
+      'Take a picture, select the issue category and describe the problem.',
+  },
+  {
+    icon: '📋',
+    number: '02',
+    title: 'Authorities Take Action',
+    description:
+      'Your complaint is reviewed and assigned to the responsible department.',
+  },
+  {
+    icon: '✅',
+    number: '03',
+    title: 'Track the Resolution',
+    description:
+      'Follow your complaint status and stay updated until the issue is resolved.',
+  },
+]
+
+const WHY_POINTS = [
+  '✓ Easy complaint reporting',
+  '✓ Transparent complaint tracking',
+  '✓ Direct connection with departments',
+  '✓ Community participation',
+]
+
+const UPDATES = [
+  {
+    image: repairImage,
+    alt: 'Road repair work',
+    status: 'Resolved',
+    statusClass: 'resolved',
+    title: 'Road Repair',
+    description: 'A reported road damage issue has been successfully repaired.',
+  },
+  {
+    image: collectionImage,
+    alt: 'Municipal garbage collection',
+    status: 'In Progress',
+    statusClass: 'progress',
+    title: 'Garbage Collection',
+    description:
+      'The sanitation department is working on the reported garbage issue.',
+  },
+]
+
+const IMPACT_STATS = [
+  { value: '24/7', label: 'Report Anytime' },
+  { value: '3 Steps', label: 'Simple Process' },
+  { value: '100%', label: 'Community Focused' },
+]
 
 const Home = () => {
   return (
@@ -19,60 +129,81 @@ const Home = () => {
 
         <div className="hero-content">
 
-          <span className="eyebrow">
+          <motion.span
+            className="eyebrow"
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: EASE_OUT }}
+          >
             ✦ A BETTER CITY STARTS WITH YOU
-          </span>
+          </motion.span>
 
-          <h1>
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT }}
+          >
             Fix Your City,
             <br />
             One Click at a Time.
-          </h1>
+          </motion.h1>
 
-          <p className="hero-para">
+          <motion.p
+            className="hero-para"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.16, ease: EASE_OUT }}
+          >
             Report civic problems. Connect with authorities.
             Track real progress. Together, let's build cleaner,
             safer and better neighbourhoods.
-          </p>
+          </motion.p>
 
-          <div className="buttons">
-            <Link to="/report" className="primary-btn">
+          <motion.div
+            className="buttons"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.24, ease: EASE_OUT }}
+          >
+            <MotionLink to="/report" className="primary-btn" {...buttonInteraction}>
               Report an Issue →
-            </Link>
+            </MotionLink>
 
-            <Link to="/about" className="secondary-btn">
+            <MotionLink to="/about" className="secondary-btn" {...buttonInteraction}>
               Explore CivicFix
-            </Link>
-            <Link to="/contact" className="secondary-btn">
+            </MotionLink>
+            <MotionLink to="/contact" className="secondary-btn" {...buttonInteraction}>
               Contact Us
-            </Link>
-          </div>
+            </MotionLink>
+          </motion.div>
 
-          <div className="hero-stats">
-            <div>
-              <h3>24/7</h3>
-              <p>Reporting Access</p>
-            </div>
-
-            <div>
-              <h3>3 Steps</h3>
-              <p>Simple Process</p>
-            </div>
-
-            <div>
-              <h3>1 Goal</h3>
-              <p>Better Cities</p>
-            </div>
-          </div>
+          <motion.div
+            className="hero-stats"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.32, ease: EASE_OUT }}
+          >
+            {HERO_STATS.map((stat) => (
+              <div key={stat.label}>
+                <h3>{stat.value}</h3>
+                <p>{stat.label}</p>
+              </div>
+            ))}
+          </motion.div>
 
         </div>
 
-        <div className="hero-image">
+        <motion.div
+          className="hero-image"
+          initial={{ opacity: 0, scale: 0.96, y: 16 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.15, ease: EASE_OUT }}
+        >
           <img
             src={heroImage}
             alt="City maintenance and urban development"
           />
-        </div>
+        </motion.div>
 
       </section>
 
@@ -81,7 +212,7 @@ const Home = () => {
 
       <section className="problems-section">
 
-        <div className="section-heading">
+        <motion.div className="section-heading" {...revealProps}>
 
           <span className="eyebrow">
             02 — THE PROBLEMS WE SOLVE
@@ -95,54 +226,12 @@ const Home = () => {
             CivicFix gives you a simple way to report them.
           </p>
 
-        </div>
+        </motion.div>
 
         <div className="problems-grid">
-
-          <div className="problem-card issue-card">
-            <img
-              src={roadImage}
-              alt="Damaged road with potholes"
-            />
-            <div className="problem-info">
-              <h3>Road Damage</h3>
-              <p>Report potholes and unsafe roads.</p>
-            </div>
-          </div>
-
-          <div className="problem-card issue-card">
-            <img
-              src={garbageImage}
-              alt="Overflowing garbage bins"
-            />
-            <div className="problem-info">
-              <h3>Garbage Issues</h3>
-              <p>Help keep your neighbourhood clean.</p>
-            </div>
-          </div>
-
-          <div className="problem-card issue-card">
-            <img
-              src={streetImage}
-              alt="Broken streetlight"
-            />
-            <div className="problem-info">
-              <h3>Broken Streetlights</h3>
-              <p>Report dark and unsafe streets.</p>
-            </div>
-          </div>
-
-          <div className="problem-card issue-card">
-            <img
-              src={drainageImage}
-              alt="Waterlogging and drainage issue"
-            />
-            <div className="problem-info">
-              <h3>Drainage Problems</h3>
-              <p>Report blocked drains and waterlogging.</p>
-            </div>
-          </div>
-
+          {ISSUES.map((issue, index) => (
+            <IssueCard key={issue.title} {...issue} index={index} />
+          ))}
         </div>
 
       </section>
@@ -152,7 +241,7 @@ const Home = () => {
 
       <section className="how-section">
 
-        <div className="section-heading">
+        <motion.div className="section-heading" {...revealProps}>
 
           <span className="eyebrow">
             03 — HOW IT WORKS
@@ -165,55 +254,12 @@ const Home = () => {
             in your neighbourhood.
           </p>
 
-        </div>
+        </motion.div>
 
         <div className="steps-grid">
-
-          <div className="step-card">
-
-            <div className="step-icon">📸</div>
-
-            <span className="step-number">01</span>
-
-            <h3>Report an Issue</h3>
-
-            <p>
-              Take a picture, select the issue category
-              and describe the problem.
-            </p>
-
-          </div>
-
-          <div className="step-card">
-
-            <div className="step-icon">📋</div>
-
-            <span className="step-number">02</span>
-
-            <h3>Authorities Take Action</h3>
-
-            <p>
-              Your complaint is reviewed and assigned
-              to the responsible department.
-            </p>
-
-          </div>
-
-          <div className="step-card">
-
-            <div className="step-icon">✅</div>
-
-            <span className="step-number">03</span>
-
-            <h3>Track the Resolution</h3>
-
-            <p>
-              Follow your complaint status and stay
-              updated until the issue is resolved.
-            </p>
-
-          </div>
-
+          {STEPS.map((step, index) => (
+            <StepCard key={step.number} {...step} index={index} />
+          ))}
         </div>
 
       </section>
@@ -223,14 +269,26 @@ const Home = () => {
 
       <section className="why-section">
 
-        <div className="why-image">
+        <motion.div
+          className="why-image"
+          initial={{ opacity: 0, x: -24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: EASE_OUT }}
+        >
           <img
             src={communityImage}
             alt="Community members working together"
           />
-        </div>
+        </motion.div>
 
-        <div className="why-content">
+        <motion.div
+          className="why-content"
+          initial={{ opacity: 0, x: 24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: EASE_OUT }}
+        >
 
           <span className="eyebrow">
             04 — WHY CIVICFIX?
@@ -250,17 +308,28 @@ const Home = () => {
           </p>
 
           <ul>
-            <li>✓ Easy complaint reporting</li>
-            <li>✓ Transparent complaint tracking</li>
-            <li>✓ Direct connection with departments</li>
-            <li>✓ Community participation</li>
+            {WHY_POINTS.map((point, index) => (
+              <motion.li
+                key={point}
+                initial={{ opacity: 0, x: 12 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.4,
+                  delay: 0.1 + index * 0.06,
+                  ease: EASE_OUT,
+                }}
+              >
+                {point}
+              </motion.li>
+            ))}
           </ul>
 
-          <Link to="/about" className="primary-btn">
+          <MotionLink to="/about" className="primary-btn" {...buttonInteraction}>
             Discover CivicFix →
-          </Link>
+          </MotionLink>
 
-        </div>
+        </motion.div>
 
       </section>
 
@@ -269,7 +338,7 @@ const Home = () => {
 
       <section className="updates-section">
 
-        <div className="section-heading">
+        <motion.div className="section-heading" {...revealProps}>
 
           <span className="eyebrow">
             05 — COMMUNITY UPDATES
@@ -282,58 +351,40 @@ const Home = () => {
             their progress in the community.
           </p>
 
-        </div>
+        </motion.div>
 
         <div className="updates-grid">
+          {UPDATES.map((update, index) => (
+            <motion.article
+              key={update.title}
+              className="update-card"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.1,
+                ease: EASE_OUT,
+              }}
+              whileHover={{
+                y: -6,
+                transition: { type: 'spring', stiffness: 320, damping: 24 },
+              }}
+              whileTap={{ scale: 0.99 }}
+            >
+              <img src={update.image} alt={update.alt} />
 
-          <div className="update-card">
+              <div className="update-info">
+                <span className={`status ${update.statusClass}`}>
+                  {update.status}
+                </span>
 
-            <img
-              src={repairImage}
-              alt="Road repair work"
-            />
+                <h3>{update.title}</h3>
 
-            <div className="update-info">
-
-              <span className="status resolved">
-                Resolved
-              </span>
-
-              <h3>Road Repair</h3>
-
-              <p>
-                A reported road damage issue has
-                been successfully repaired.
-              </p>
-
-            </div>
-
-          </div>
-
-          <div className="update-card">
-
-            <img
-              src={collectionImage}
-              alt="Municipal garbage collection"
-            />
-
-            <div className="update-info">
-
-              <span className="status progress">
-                In Progress
-              </span>
-
-              <h3>Garbage Collection</h3>
-
-              <p>
-                The sanitation department is working
-                on the reported garbage issue.
-              </p>
-
-            </div>
-
-          </div>
-
+                <p>{update.description}</p>
+              </div>
+            </motion.article>
+          ))}
         </div>
 
       </section>
@@ -343,38 +394,40 @@ const Home = () => {
 
       <section className="impact-section">
 
-        <span className="eyebrow">
-          06 — COMMUNITY IMPACT
-        </span>
+        <motion.div {...revealProps}>
+          <span className="eyebrow">
+            06 — COMMUNITY IMPACT
+          </span>
 
-        <h2>
-          Together, We Can Make
-          <br />
-          A Difference.
-        </h2>
+          <h2>
+            Together, We Can Make
+            <br />
+            A Difference.
+          </h2>
 
-        <p>
-          Every report matters. Every action counts.
-          Let's work together for better neighbourhoods.
-        </p>
+          <p>
+            Every report matters. Every action counts.
+            Let's work together for better neighbourhoods.
+          </p>
+        </motion.div>
 
         <div className="impact-grid">
-
-          <div>
-            <h3>24/7</h3>
-            <span>Report Anytime</span>
-          </div>
-
-          <div>
-            <h3>3 Steps</h3>
-            <span>Simple Process</span>
-          </div>
-
-          <div>
-            <h3>100%</h3>
-            <span>Community Focused</span>
-          </div>
-
+          {IMPACT_STATS.map((stat, index) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.1,
+                ease: EASE_OUT,
+              }}
+            >
+              <h3>{stat.value}</h3>
+              <span>{stat.label}</span>
+            </motion.div>
+          ))}
         </div>
 
       </section>
@@ -382,7 +435,7 @@ const Home = () => {
 
       {/* SECTION 7 - FINAL CTA */}
 
-      <section className="cta-section">
+      <motion.section className="cta-section" {...revealProps}>
 
         <span className="eyebrow">
           BE THE CHANGE
@@ -398,15 +451,14 @@ const Home = () => {
           your city a better place to live.
         </p>
 
-        <Link to="/report" className="primary-btn">
+        <MotionLink to="/report" className="primary-btn" {...buttonInteraction}>
           Report an Issue →
-        </Link>
+        </MotionLink>
 
-      </section>
+      </motion.section>
 
     </div>
-  );
-};
+  )
+}
 
-export default Home;
-
+export default Home
