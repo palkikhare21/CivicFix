@@ -99,7 +99,7 @@ const Home = () => {
 
         <div className="problems-grid">
 
-          <div className="problem-card">
+          <div className="problem-card issue-card">
             <img
               src={roadImage}
               alt="Damaged road with potholes"
@@ -110,7 +110,7 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="problem-card">
+          <div className="problem-card issue-card">
             <img
               src={garbageImage}
               alt="Overflowing garbage bins"
@@ -121,7 +121,7 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="problem-card">
+          <div className="problem-card issue-card">
             <img
               src={streetImage}
               alt="Broken streetlight"
@@ -132,7 +132,7 @@ const Home = () => {
             </div>
           </div>
 
-          <div className="problem-card">
+          <div className="problem-card issue-card">
             <img
               src={drainageImage}
               alt="Waterlogging and drainage issue"
